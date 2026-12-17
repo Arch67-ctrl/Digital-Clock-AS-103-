@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Digital Clock - AS 103</title>
+
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .clock {
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 5px;
+        }
+
+        .info {
+            color: #888;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .subject {
+            color: #e04444;
+            margin: 20px 0;
+        }
+
+        #date {
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+
+        #time {
+            color: #e04444;
+            font-size: 65px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        button {
+            background: #333;
+            color: white;
+            border: 1px solid #555;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #e04444;
+        }
+
+        /* Fake Payment Window */
+
+        #payment {
+            display: none;
+            position: fixed;
+            background: #222;
+            border: 1px solid #555;
+            border-radius: 10px;
+            padding: 25px;
+            width: 280px;
+            text-align: center;
+        }
+
+        #payment h3 {
+            color: #e04444;
+        }
+
+        #message {
+            color: #e04444;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="clock">
+
+        <h2>Bryan Josh D. Lustre</h2>
+
+        <p class="info">BSCS - BLOCK D</p>
+
+        <h4 class="subject">AS 103</h4>
+
+        <p id="date"></p>
+
+        <div id="time">00:00:00</div>
+
+        <button onclick="changeFormat()">
+            SWITCH TO 24-HOUR
+        </button>
+
+        <p class="info">DIGITAL CLOCK PROJECT</p>
+
+    </div>
+
+    <div id="payment">
+
+        <h3>PREMIUM UPGRADE</h3>
+
+        <h2>24-Hour Clock</h2>
+
+        <h3>$0.99</h3>
+
+        <p>Payment Method: G-Class</p>
+
+        <button onclick="pay()">PAY NOW</button>
+
+        <p id="message"></p>
+
+        <button onclick="freeTrial()">FREE TRIAL</button>
+
+        <button onclick="closePayment()">Cancel</button>
+
+    </div>
+
+
+    <script>
+
+        var is24Hour = false;
+
+        function clock() {
+
+            var today = new Date();
+
+            var days = [
+                "Sunday", "Monday", "Tuesday",
+                "Wednesday", "Thursday", "Friday", "Saturday"
+            ];
+
+            var months = [
+                "January", "February", "March",
+                "April", "May", "June", "July",
+                "August", "September", "October",
+                "November", "December"
+            ];
+
+            var date = days[today.getDay()] + " " +
+                today.getDate() + " " +
+                months[today.getMonth()] + " " +
+                today.getFullYear();
+
+            document.getElementById("date").innerHTML = date;
+
+            var h = today.getHours();
+            var m = today.getMinutes();
+            var s = today.getSeconds();
+
+            var ampm = h >= 12 ? "PM" : "AM";
+
+            if (!is24Hour) {
+                h = h % 12 || 12;
+            }
+
+            if (h < 10) h = "0" + h;
+            if (m < 10) m = "0" + m;
+            if (s < 10) s = "0" + s;
+
+            var time = h + ":" + m + ":" + s;
+
+            if (!is24Hour) {
+                time += " " + ampm;
+            }
+
+            document.getElementById("time").innerHTML = time;
+
+            if (is24Hour) {
+                document.querySelector(".clock button").innerHTML =
+                    "SWITCH TO 12-HOUR";
+            } else {
+                document.querySelector(".clock button").innerHTML =
+                    "SWITCH TO 24-HOUR";
+            }
+
+        }
+
+        function changeFormat() {
+
+            if (is24Hour) {
+                is24Hour = false;
+                clock();
+            } else {
+                document.getElementById("payment").style.display = "block";
+            }
+
+        }
+
+
+        function pay() {
+
+            document.getElementById("message").innerHTML =
+                "PAYMENT FAILED! BROKIE DETECTED! 💀";
+
+        }
+
+
+
+        function freeTrial() {
+
+            is24Hour = true;
+
+            closePayment();
+
+            clock();
+
+        }
+
+
+        function closePayment() {
+
+            document.getElementById("payment").style.display = "none";
+
+            document.getElementById("message").innerHTML = "";
+
+        }
+
+
+        clock();
+
+        setInterval(clock, 1000);
+
+    </script>
+
+</body>
+</html>
